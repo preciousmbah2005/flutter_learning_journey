@@ -1,5 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+const profiles = [
+  Profile('Mbah Precious Inyee', 'Student, Yaoundé', '+237 6  97 49 95 86'),
+  Profile('Dr. Fotsing', 'Researcher, Yaoundé', '+237 6 00 00 00 02'),
+  Profile('Luscher lema', 'Student, Yaoundé', '+237 6 00 00 00 03'),
+];
+
 void main() {
   runApp(const MyApp());
 }
@@ -14,18 +20,26 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
       ),
       home: Scaffold(
-        appBar: AppBar(title: const Text('Profile')),
-        body: const Padding(
-          padding: EdgeInsets.all(16),
-          child: ProfileCard(
-            name: 'Mbah Precious Inyee',
-            role: 'Student, Yaoundé',
-            phone: '+237 6 00 00 00 00',
-          ),
+        appBar: AppBar(title: const Text('Profiles')),
+        body: ListView.builder(
+          padding: const EdgeInsets.all(16),
+          itemCount: profiles.length,
+          itemBuilder: (context, index) {
+            final p = profiles[index];
+            return ProfileCard(name: p.name, role: p.role, phone: p.phone);
+          },
         ),
       ),
     );
   }
+}
+
+class Profile {
+  const Profile(this.name, this.role, this.phone);
+
+  final String name;
+  final String role;
+  final String phone;
 }
 
 class ProfileCard extends StatelessWidget {
