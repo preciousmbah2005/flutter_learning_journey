@@ -75,7 +75,11 @@ class ProfileCard extends StatelessWidget {
                     children: [
                       const Icon(Icons.phone, size: 16),
                       const SizedBox(width: 4),
-                      Text(phone),
+                      Expanded(
+                        child: Text('This is a very very very very very very very very long text that will not fit on one line of the screen',
+                      overflow: TextOverflow.ellipsis,
+                      ),
+                      ),
                     ],
                   ),
                 ],
